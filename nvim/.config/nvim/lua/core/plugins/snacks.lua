@@ -26,7 +26,10 @@ return {
     dashboard = { enabled = false },
     indent = { enabled = false },
     -- Maybe enable image later but requires a few deps
-    image = { enabled = false },
+    image = {
+      enabled = true,
+      force = true,
+    },
     input = { enabled = false },
     picker = { enabled = false },
     notifier = { enabled = false },
