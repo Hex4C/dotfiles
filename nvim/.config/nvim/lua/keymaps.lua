@@ -113,3 +113,15 @@ vim.api.nvim_create_autocmd('VimEnter', {
     vim.keymap.set('n', '<leader>mb', '<cmd>diffget BA<cr>', { desc = '[m]erge take [b]ase' })
   end,
 })
+
+-- Multicursor keymaps from Herman
+vim.keymap.set('n', '<Esc>', function()
+  local ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+  local has_cursors = #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) > 0
+
+  if has_cursors then
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  else
+    vim.cmd 'nohlsearch'
+  end
+end, { desc = 'Clear multicursors (or search highlight)' })
