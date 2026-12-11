@@ -55,6 +55,10 @@ return {
       { '<leader>t', group = '[T]oggle' },
       { '<leader>n', group = '[N]oice' },
       { '<leader>h', group = 'git [H]unk', mode = { 'n', 'v' } },
+      { 'Z', group = 'Quit/Restart' },
+      { 'ZZ', desc = 'Save and close window' },
+      { 'ZQ', desc = 'Quit without saving' },
+      { 'ZR', desc = 'Restart (count 1-8 skips session restore)' },
     },
   },
 }
