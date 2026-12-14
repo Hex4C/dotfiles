@@ -25,12 +25,10 @@ gui:
       - '#f9e2af'
     authorColors:
       '*': '#b4befe'
-
   nerdFontsVersion: "3"
   showFileIcons: true
   border: rounded
   animateExplosion: true
-
   sidePanelWidth: 0.3333
   expandFocusedSidePanel: false
   expandedSidePanelWeight: 2
@@ -40,14 +38,12 @@ gui:
   enlargedSideViewLocation: left
   splitDiff: auto
   wrapLinesInDiffView: true
-
   scrollHeight: 10
   scrollPastBottom: true
   scrollOffMargin: 2
   scrollOffBehavior: margin
   mouseEvents: true
   filterMode: substring
-
   showFileTree: true
   showNumstatInFilesView: false
   showListFooter: true
@@ -64,11 +60,9 @@ gui:
   commitAuthorShortLength: 2
   commitAuthorLongLength: 17
   commitHashLength: 8
-
   language: auto
   timeFormat: 02 Jan 06
   shortTimeFormat: 15:04
-
   skipDiscardChangeWarning: false
   skipStashWarning: false
   skipNoStagedFilesWarning: false
@@ -76,7 +70,6 @@ gui:
   switchToFilesAfterStashPop: true
   switchToFilesAfterStashApply: true
   switchTabsWithPanelJumpKeys: false
-
   spinner:
     frames:
       - '|'
@@ -84,19 +77,17 @@ gui:
       - '-'
       - \
     rate: 50
-
 git:
   diffRenderers:
     - command: delta --paging=never --features=lazygit
-
   commit:
     manualCommit: false
     squashMergeMessage: Squash merge {{selectedRef}} into {{currentBranch}}
-
   mainBranches:
     - master
     - main
-  skipHookPrefix: WIP
+  skipHookPrefixes:
+    - WIP
   autoFetch: true
   autoRefresh: true
   fetchAll: true
@@ -105,7 +96,6 @@ git:
   disableForcePushing: false
   parseEmoji: false
   truncateCopiedCommitHashesTo: 12
-
   branchLogCmd: git lg --color=always
   allBranchesLogCmds:
     - git log --graph --all --color=always --abbrev-commit --decorate --date=relative --pretty=medium
@@ -113,24 +103,19 @@ git:
     order: topo-order
     showGraph: always
     showWholeGraph: false
-
 update:
   method: prompt
   days: 14
-
 refresher:
   refreshInterval: 10
   fetchInterval: 60
-
 os:
   editPreset: nvim
-
 confirmOnQuit: false
 quitOnTopLevelReturn: false
 disableStartupPopups: true
 notARepository: prompt
 promptToReturnFromSubprocess: true
-
 keybinding:
   universal:
     quit: q
@@ -208,12 +193,10 @@ keybinding:
     decreaseRenameSimilarityThreshold: (
     openDiffTool: <c-t>
     newWorktree: w
-
   status:
     checkForUpdate: u
     recentRepos: <enter>
     allBranchesLogGraph: a
-
   files:
     commitChanges: c
     commitChangesWithoutHook: w
@@ -234,7 +217,6 @@ keybinding:
     copyFileInfoToClipboard: "y"
     collapseAll: '-'
     expandAll: =
-
   branches:
     createPullRequest: o
     viewPullRequestOptions: O
@@ -251,7 +233,6 @@ keybinding:
     setUpstream: u
     fetchRemote: f
     sortOrder: s
-
   commits:
     squashDown: s
     renameCommit: r
@@ -277,28 +258,22 @@ keybinding:
     openInBrowser: o
     viewBisectOptions: b
     startInteractiveRebase: i
-
   amendAttribute:
     resetAuthor: a
     setAuthor: A
     addCoAuthor: c
-
   stash:
     popStash: g
     renameStash: r
-
   commitFiles:
     checkoutCommitFile: c
-
   main:
     toggleSelectHunk: a
     pickBothHunks: b
     editSelectHunk: E
-
   submodules:
     init: i
     update: u
     bulkMenu: b
-
   commitMessage:
     commitMenu: <c-o>
