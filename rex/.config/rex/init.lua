@@ -47,6 +47,34 @@ rex.action({
 	end,
 })
 
+rex.action({
+	name = "browse_here",
+	title = "File Browser: Open Here",
+	run = function()
+		local res = rex.block.call("com.superlogical.terminal", "pwd", {})
+		local dir = res and res.pwd
+
+		if dir and dir:match("^file://") then
+			dir = dir:gsub("^file://[^/]*", ""):gsub("%%(%x%x)", function(h)
+				return string.char(tonumber(h, 16))
+			end)
+		end
+
+		rex.session.new_split({
+			direction = "horizontal",
+			side = "after",
+			focus = true,
+			layout = rex.layout.block({
+				flavor = "com.superlogical.fs.browser",
+				options = dir and { working_dir = dir } or nil,
+			}),
+		})
+	end,
+})
+
+rex.bind("cmd+shift+e", "browse_here")
+rex.bind(P .. ">e", "browse_here")
+
 rex.bind(P .. ">h", "focus_pane", { direction = "left" })
 rex.bind(P .. ">j", "focus_pane", { direction = "down" })
 rex.bind(P .. ">k", "focus_pane", { direction = "up" })
