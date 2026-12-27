@@ -96,9 +96,12 @@ git:
   disableForcePushing: false
   parseEmoji: false
   truncateCopiedCommitHashesTo: 12
-  branchLogCmd: git lg --color=always
-  allBranchesLogCmds:
-    - git log --graph --all --color=always --abbrev-commit --decorate --date=relative --pretty=medium
+  branchLogs:
+    - customLogCommand: git lg --color=always
+    - {}
+  allBranchesLogs:
+    - customLogCommand: git log --graph --all --color=always --abbrev-commit --decorate --date=relative --pretty=medium
+    - {}
   log:
     order: topo-order
     showGraph: always
@@ -118,30 +121,23 @@ notARepository: prompt
 promptToReturnFromSubprocess: true
 keybinding:
   universal:
-    quit: q
-    quit-alt1: <c-c>
+    quit: [q, <c-c>]
     return: <esc>
     quitWithoutChangingDirectory: Q
     togglePanel: <tab>
-    prevItem: <up>
-    nextItem: <down>
-    prevItem-alt: k
-    nextItem-alt: j
+    prevItem: [<up>, k]
+    nextItem: [<down>, j]
     prevPage: 'ö'
     nextPage: ä
     scrollLeft: H
     scrollRight: L
-    gotoTop: <
-    gotoBottom: '>'
+    gotoTop: [<, <home>]
+    gotoBottom: ['>', <end>]
     toggleRangeSelect: v
     rangeSelectDown: <s-down>
     rangeSelectUp: <s-up>
-    prevBlock: <left>
-    nextBlock: <right>
-    prevBlock-alt: <disabled>
-    nextBlock-alt: <disabled>
-    nextBlock-alt2: <tab>
-    prevBlock-alt2: <backtab>
+    prevBlock: [<left>, <backtab>]
+    nextBlock: [<right>, <tab>]
     jumpToBlock:
       - "1"
       - "2"
@@ -156,17 +152,13 @@ keybinding:
     select: <space>
     goInto: <enter>
     confirm: <enter>
-    confirmInEditor: <a-enter>
+    confirmInEditor: [<a-enter>, <ctrl+s>]
     remove: d
     new: "n"
     edit: e
     openFile: o
-    scrollUpMain: <pgup>
-    scrollDownMain: <pgdown>
-    scrollUpMain-alt1: K
-    scrollDownMain-alt1: J
-    scrollUpMain-alt2: <c-u>
-    scrollDownMain-alt2: <c-d>
+    scrollUpMain: [<pgup>, K, <c-u>]
+    scrollDownMain: [<pgdown>, J, <c-d>]
     executeShellCommand: ':'
     createRebaseOptionsMenu: m
     pushFiles: P
@@ -180,8 +172,7 @@ keybinding:
     undo: z
     redo: <c-z>
     filteringMenu: <c-s>
-    diffingMenu: W
-    diffingMenu-alt: <c-e>
+    diffingMenu: [W, <c-e>]
     copyToClipboard: <c-o>
     openRecentRepos: <c-r>
     submitEditorText: <enter>
