@@ -26,6 +26,7 @@ vim.keymap.set('v', 'P', 'p')
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+vim.keymap.set('n', '<leader>Q', vim.diagnostic.setqflist, { desc = 'Open diagnostic [PROJECT]' })
 
 vim.keymap.set('n', 'T', vim.diagnostic.open_float, { desc = 'Show diagnostics under the cursor' })
 
