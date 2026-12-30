@@ -2,31 +2,31 @@ return {
   'folke/snacks.nvim',
   priority = 1000,
   lazy = false,
-  init = function()
-    if not vim.env.LG_CONFIG_FILE then
-      local cfg = vim.fn.expand '~/.config/lazygit/config.yml'
-      if vim.uv.fs_stat(cfg) then vim.env.LG_CONFIG_FILE = cfg end
-    end
-  end,
+  -- init = function()
+  --   if not vim.env.LG_CONFIG_FILE then
+  --     local cfg = vim.fn.expand '~/.config/lazygit/config.yml'
+  --     if vim.uv.fs_stat(cfg) then vim.env.LG_CONFIG_FILE = cfg end
+  --   end
+  -- end,
   ---@type snacks.Config
   opts = {
     bigfile = { enabled = true, notify = true, line_length = 1000, size = 2 * 1024 * 1024 },
     scope = { enabled = true },
     quickfile = { enabled = true },
     words = { enabled = true },
-    lazygit = {
-      enabled = true,
-      configure = true,
-      config = {
-        os = {
-          editPreset = 'nvim-remote',
-          -- Override nvim-remote's --remote-tab so files open in the current tab instead of a new tab
-          edit = 'nvim --server "$NVIM" --remote-send "<cmd>close<cr>" && nvim --server "$NVIM" --remote {{filename}}',
-          editAtLine = 'nvim --server "$NVIM" --remote-send "<cmd>close<cr>" && nvim --server "$NVIM" --remote +{{line}} {{filename}}',
-          editInTerminal = false,
-        },
-      },
-    },
+    -- lazygit = {
+    --   enabled = true,
+    --   configure = false,
+    --   config = {
+    --     os = {
+    --       editPreset = 'nvim-remote',
+    --       -- Override nvim-remote's --remote-tab so files open in the current tab instead of a new tab
+    --       edit = 'nvim --server "$NVIM" --remote-send "<cmd>close<cr>" && nvim --server "$NVIM" --remote {{filename}}',
+    --       editAtLine = 'nvim --server "$NVIM" --remote-send "<cmd>close<cr>" && nvim --server "$NVIM" --remote +{{line}} {{filename}}',
+    --       editInTerminal = false,
+    --     },
+    --   },
+    -- },
 
     scratch = {
       enabled = false,
@@ -62,7 +62,7 @@ return {
   keys = {
     -- Keybinds cleanly commented out as you had them
     -- { '<leader>Z', function() Snacks.zen() end, desc = 'Toggle Zen Mode' },
-    { '<leader>hg', function() Snacks.lazygit() end, desc = 'Toggle lazygit' },
+    -- { '<leader>hg', function() Snacks.lazygit() end, desc = 'Toggle lazygit' },
     -- { '<leader>.', function() Snacks.scratch() end, desc = 'Toggle Scratch Buffer' },
     -- { '<leader>S', function() Snacks.scratch.select() end, desc = 'Select Scratch Buffer' },
   },

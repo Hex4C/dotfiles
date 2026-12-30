@@ -11,9 +11,12 @@ return {
     vim.env.CODEDIFF_WATCHER_NO_AUTO_INSTALL = '1'
   end,
   opts = {
+    diff = {
+      layout = 'inline',
+    },
     explorer = {
       position = 'left',
-      width = 20,
+      width = 30,
       view_mode = 'list',
       initial_focus = 'explorer',
       auto_refresh = false,
