@@ -2,7 +2,7 @@ return {
   'esmuellert/codediff.nvim',
   cmd = 'CodeDiff',
   keys = {
-    { '<leader>hh', '<cmd>CodeDiff<cr>', desc = 'CodeDiff: changes' },
+    { '<leader>cd', '<cmd>CodeDiff<cr>', desc = '[C]ode[D]iff: changes' },
     -- { '<leader>zh', '<cmd>CodeDiff history<cr>', desc = 'CodeDiff: history' },
   },
   commit = '5e9cbc13c5b542813a43217cb2d8d4cd30854899', -- v4.2.2
