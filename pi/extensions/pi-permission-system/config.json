@@ -1,7 +1,6 @@
 {
   "debugLog": false,
   "permissionReviewLog": false,
-  "yoloMode": false,
   "permission": {
     "*": "allow",
     "write": "ask",
