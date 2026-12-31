@@ -11,6 +11,12 @@ rex.bind('resize/right', 'pane.resize', { direction = 'right' })
 rex.bind('resize/up', 'pane.resize', { direction = 'up' })
 rex.bind('resize/down', 'pane.resize', { direction = 'down' })
 
+rex.bind('resize/h', 'pane.resize', { direction = 'left' })
+rex.bind('resize/k', 'pane.resize', { direction = 'up' })
+rex.bind('resize/j', 'pane.resize', { direction = 'down' })
+rex.bind('resize/l', 'pane.resize', { direction = 'right' })
+rex.bind('resize/q', 'client.mode.exit')
+
 rex.bind(P .. '>shift+5', 'pane.split', { direction = 'right' }) -- %
 rex.bind(P .. ">shift+'", 'pane.split', { direction = 'down' }) -- "
 rex.bind(P .. '>v', 'pane.split', { direction = 'down' })
@@ -18,30 +24,6 @@ rex.bind(P .. '>v', 'pane.split', { direction = 'down' })
 rex.bind(P .. '>f', 'pane.float')
 
 rex.bind('cmd+l', 'pane.split', { direction = 'right' })
-
-rex.action {
-  name = 'focus_pane',
-  title = 'Focus Pane in Direction',
-  category = 'Panes',
-  args = { direction = 'string' },
-  run = function(ctx, args)
-    local _, err = rex.session.focus_direction {
-      block_id = ctx.block_id,
-      direction = args.direction,
-    }
-    if err ~= nil then error(err, 0) end
-  end,
-}
-
-rex.action {
-  name = 'focus_next_pane',
-  title = 'Focus Next Pane',
-  category = 'Panes',
-  run = function(ctx, args)
-    local _, err = rex.session.focus_next_pane {}
-    if err ~= nil then error(err, 0) end
-  end,
-}
 
 rex.action {
   name = 'browse_here',
@@ -77,14 +59,14 @@ rex.action {
 rex.bind('cmd+shift+e', 'browse_here')
 rex.bind(P .. '>e', 'browse_here')
 
-rex.bind(P .. '>h', 'focus_pane', { direction = 'left' })
-rex.bind(P .. '>j', 'focus_pane', { direction = 'down' })
-rex.bind(P .. '>k', 'focus_pane', { direction = 'up' })
-rex.bind(P .. '>l', 'focus_pane', { direction = 'right' })
-rex.bind(P .. '>o', 'focus_next_pane')
+rex.bind(P .. '>h', 'pane.focus', { direction = 'left' })
+rex.bind(P .. '>j', 'pane.focus', { direction = 'down' })
+rex.bind(P .. '>k', 'pane.focus', { direction = 'up' })
+rex.bind(P .. '>l', 'pane.focus', { direction = 'right' })
+rex.bind(P .. '>o', 'pane.focus_next')
 
 rex.bind(P .. '>z', 'pane.zoom')
-rex.bind(P .. '>x', 'pane.close')
+rex.bind(P .. '>x', 'client.close')
 -- Ghostty's equalize_splits (prefix + =) has no documented Rex equivalent yet.
 
 rex.bind(P .. '>c', 'client.tab.new')
